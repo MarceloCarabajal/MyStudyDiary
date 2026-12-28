@@ -7,7 +7,7 @@ Tareas pequeñas en orden de dependencia. Ninguna tarea avanza con `node --test`
   Hecho cuando: el usuario ha dado permiso explícito para ambos archivos y no se ha creado ninguno antes de este paso.
 
 - [x] **2. Crear `logica.js` con utilidades de fecha local** — RF-1, RF-4, RF-5
-  Implementar `formatLocalDate`, `parseLocalDate`, `addDays`, `startOfWeek` y `formatDisplayDate`, con fecha local (`new Date(año, mes - 1, día)` y `getFullYear/getMonth/getDate`), y exponer las funciones en `globalThis.DiarioLogica` y `module.exports`.
+  Implementar `formatLocalDate`, `parseLocalDate`, `addDays`, `startOfWeek` y `formatDisplayDate`, con fecha local (`new Date(year, month - 1, day)` y `getFullYear/getMonth/getDate`), y exponer las funciones en `globalThis.StudyDiaryLogic` y `module.exports`.
   Hecho cuando: `node -e "const l = require('./logica.js'); console.log(l.startOfWeek('2026-12-27'), l.addDays(l.startOfWeek('2026-12-27'), -77), l.parseLocalDate('2026-02-30'))"` imprime `2026-12-21 2026-10-05 null`, y el archivo no contiene `toISOString` ni `new Date("AAAA-MM-DD")`.
 
 - [x] **3. Probar las utilidades de fecha** — RF-1, RF-4
@@ -35,19 +35,19 @@ Tareas pequeñas en orden de dependencia. Ninguna tarea avanza con `node --test`
   Hecho cuando: `node --test` sigue en verde y, en Chrome DevTools MCP sobre `file://`, tres sesiones consecutivas muestran racha 3, mejor racha 3, total semanal y días del mes correctos, sin errores en consola.
 
 - [x] **9. Añadir el bloque del mapa en `index.html`** — RF-4, RF-5
-  Insertar la sección de solo lectura entre `.racha` y «Nueva sesión» con `<h2>`, `#mapa-calor`, `#detalle-mapa` (`aria-live="polite"`) y la leyenda de los cuatro niveles; cargar `logica.js` con `defer` antes de `app.js`.
+  Insertar la sección de solo lectura entre `.streak` y «Nueva sesión» con `<h2>`, `#heat-map`, `#map-detail` (`aria-live="polite"`) y la leyenda de los cuatro niveles; cargar `logica.js` con `defer` antes de `app.js`.
   Hecho cuando: al abrir `index.html` el bloque «Mapa de estudio» aparece antes del formulario, con la leyenda visible y sin errores de carga en la consola.
 
 - [x] **10. Estilizar rejilla, niveles y leyenda en `styles.css`** — RF-1, RF-3, RF-4, RF-5
-  Definir la rejilla de 12 columnas × 7 filas, colores y marcas no cromáticas `.nivel-0` a `.nivel-3` con `::after`, casillas `.dia-futuro` vacías, `:focus-visible` y estilos de la leyenda.
+  Definir la rejilla de 12 columnas × 7 filas, colores y marcas no cromáticas `.level-0` (`○`) a `.level-3` (`●`) con `::after`, casillas `.future-day` vacías, `:focus-visible` y estilos de la leyenda.
   Hecho cuando: en Chrome DevTools MCP a 375 px el mapa y la leyenda se leen sin desplazamiento horizontal (`document.documentElement.scrollWidth === 375`) y los cuatro niveles se distinguen con `forced-colors: active` o en escala de grises.
 
-- [x] **11. Pintar el mapa desde `renderizar()` en `app.js`** — RF-1, RF-2, RF-3, RF-4, RF-5, RF-6
-  Implementar `renderizarMapa(sessions, today)`: 12 columnas y 7 casillas en orden cronológico; futuras sin `tabindex` ni `aria-label`; días con nivel como `span` con `tabindex="0"`, `role="img"`, `aria-label`, `data-fecha`, `data-minutos` y clase `nivel-N`, sin asignar estilos desde JS.
+- [x] **11. Pintar el mapa desde `render()` en `app.js`** — RF-1, RF-2, RF-3, RF-4, RF-5, RF-6
+  Implementar `renderHeatMap(currentSessions, todayText)`: 12 columnas y 7 casillas en orden cronológico; futuras sin `tabindex` ni `aria-label`; días con nivel como `span` con `tabindex="0"`, `role="img"`, `aria-label`, `data-date`, `data-minutes` y clase `level-N`, sin asignar estilos desde JS.
   Hecho cuando: sin sesiones hay 84 casillas con las futuras vacías y no enfocables, registrar una sesión cambia el nivel de su día al instante, y el Tab recorre los días con nivel en orden cronológico.
 
 - [x] **12. Añadir la consulta de fecha y minutos en `app.js`** — RF-4
-  Delegar `mouseover`, `focusin` y `click` en `#mapa-calor` para escribir `#detalle-mapa` con `formatDisplayDate` y `": X min"` (o `0 min`), y limpiarlo al salir del mapa o perder el foco.
+  Delegar `mouseover`, `focusin` y `click` en `#heat-map` para escribir `#map-detail` con `formatDisplayDate` y `": X min"` (o `0 min`), y limpiarlo al salir del mapa o perder el foco.
   Hecho cuando: pasar el cursor, enfocar con Tab y tocar un día con nivel muestran `dd/mm/aaaa: X min`, y ningún día futuro muestra detalle ni recibe foco.
 
 - [x] **13. Verificación final integral en Chrome DevTools MCP** — RF-1 a RF-6
