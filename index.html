@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diario de Estudio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logica.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="notebook">
+    <header class="header">
+      <h1>Diario de Estudio</h1>
+    </header>
+
+    <section class="streak" aria-labelledby="streak-title">
+      <h2 id="streak-title">Racha actual</h2>
+      <p class="streak-number"><span id="streak-value">0</span></p>
+      <p class="streak-text">días seguidos estudiando</p>
+      <div class="summary">
+        <p class="summary-row"><span class="label">Mejor racha</span><span class="value"><span id="best-streak-value">0</span> <span id="best-streak-unit">días</span></span></p>
+        <p class="summary-row"><span class="label">Esta semana</span><span class="value"><span id="week-minutes-value">0</span> min</span></p>
+        <p class="summary-row"><span class="label">Este mes</span><span class="value"><span id="month-days-value">0</span> <span id="month-days-unit">días</span></span></p>
+      </div>
+    </section>
+
+    <section class="section map-section" aria-labelledby="heat-map-title">
+      <h2 id="heat-map-title">Mapa de estudio</h2>
+      <div id="heat-map" class="heat-map" role="group" aria-label="Días estudiados en las últimas doce semanas"></div>
+      <p id="map-detail" class="map-detail" aria-live="polite"></p>
+      <ul class="map-legend">
+        <li><span class="legend-swatch level-0" aria-hidden="true"></span>Sin estudio: 0 min</li>
+        <li><span class="legend-swatch level-1" aria-hidden="true"></span>Bajo: 1–29 min</li>
+        <li><span class="legend-swatch level-2" aria-hidden="true"></span>Medio: 30–59 min</li>
+        <li><span class="legend-swatch level-3" aria-hidden="true"></span>Intenso: 60 min o más</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="form-title">
+      <h2 id="form-title">Nueva sesión</h2>
+      <form id="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Fecha</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+
+          <div class="field">
+            <label for="minutes">Minutos</label>
+            <input type="number" id="minutes" name="minutes" min="1" step="1" placeholder="30" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">Tema</label>
+          <input type="text" id="topic" name="topic" placeholder="Por ejemplo: Álgebra" required>
+        </div>
+
+        <p id="error" class="error" role="alert"></p>
+
+        <button type="submit">Guardar sesión</button>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="sessions-title">
+      <h2 id="sessions-title">Sesiones</h2>
+      <ul id="session-list" class="session-rows"></ul>
+      <p id="empty-message" class="empty-message" hidden>Todavía no hay sesiones. Anota la primera arriba.</p>
+    </section>
+  </main>
+</body>
+</html>
